@@ -49,7 +49,7 @@ img{height:20px;vertical-align:middle}
 </div>
 </div>
 <script>
-const H='f247c89d33d3a8c0ad2b47b54b42ecb063de5f6911f659923259a2ef44d2366d',SALT='math2026-teacher:',LK='math2026-teacher-ok';
+const H='7f81b750d9038b40a77a9dd0d1d5f916a0d7792678b38129ada3b0a15089708c',SALT='math2026-teacher:',LK='math2026-teacher-ok';
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 function unlock(){document.getElementById('lock').style.display='none';document.getElementById('content').style.display='block';render();}
 let ok=false;try{ok=localStorage.getItem(LK)===H}catch(e){}
