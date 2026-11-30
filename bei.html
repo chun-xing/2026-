@@ -32,7 +32,7 @@ window.GAME={
   intro:`<div style="font-weight:900;font-size:18px;margin-bottom:6px">📖 什麼是「幾的幾倍」？</div>
     ${groups(3,4,'🍎',true)}
     <div>一盤有 <b>3</b> 個，有 <b>4</b> 盤</div>
-    <div>➡️ 是 <b>4 個 3</b></div>
+    <div>➡️ 是 <b>4 個 3</b>，也就是 <b>3 有 4 個</b></div>
     <div>➡️ 說成 <b style="color:#7048e8">3 的 4 倍</b></div>
     <div>➡️ 3 + 3 + 3 + 3 = <b>12</b></div>
     <div style="margin-top:6px;color:#6b6280;font-size:15px">口訣：<b>一份有幾個</b>，寫在「的」前面；<b>有幾份</b>，寫在「倍」前面。</div>`,
@@ -55,8 +55,8 @@ window.GAME={
         miss:`一${grp}有 ${k} ${unit}，有 ${n} ${grp}，是 <b>${PL(k,n)}</b>（不是 ${n} 的 ${k} 倍）`};
     }
     if(m==='many'){
-      if(Math.random()<.5)return {prompt:`${PL(k,n)}<br>就是幾個 ${k}？`,ans:n,opts:numOpts(n,[k,k*n],' 個',1),miss:`${PL(k,n)} 就是 <b>${n} 個 ${k}</b>`};
-      return {prompt:`${n} 個 ${k}<br>可以說成什麼？`,ans:PL(k,n),opts:plOpts(k,n,[PL(n,k)]),miss:`${n} 個 ${k} 就是 <b>${PL(k,n)}</b>`};
+      if(Math.random()<.5)return {prompt:`${PL(k,n)}<br>就是幾個 ${k}？`,ans:n,opts:numOpts(n,[k,k*n],' 個',1),miss:`${PL(k,n)} 就是 <b>${n} 個 ${k}</b>（${k} 有 ${n} 個）`};
+      return {prompt:`${n} 個 ${k}<br>可以說成什麼？`,ans:PL(k,n),opts:plOpts(k,n,[PL(n,k)]),miss:`${n} 個 ${k}（${k} 有 ${n} 個）就是 <b>${PL(k,n)}</b>`};
     }
     if(m==='add'){
       if(Math.random()<.5){
