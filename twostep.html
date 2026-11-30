@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加減兩步驟</title>
+<meta name="description" content="二上單元六練習遊戲：加法兩步驟、減法兩步驟、加減兩步驟應用題，分步列式。答對有獎勵音效，手機平板打開就能玩。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="加減兩步驟｜二上單元六練習遊戲">
+<meta property="og:description" content="加法兩步驟、減法兩步驟、加減兩步驟應用題，分步列式。答對有獎勵音效，手機平板打開就能玩。">
+<meta property="og:image" content="https://chun115.github.io/2548/og-twostep.png">
+<meta property="og:url" content="https://chun115.github.io/2548/twostep.html">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<script>
+/* 兩步驟應用題：每題都是生活情境，分兩步列式（課本 6-1、6-2、6-3） */
+const STORIES={
+ add:[
+  (a,b,c)=>[`公車上有 ${a} 人，第一站上車 ${b} 人，<br>第二站又上車 ${c} 人。現在車上有幾人？`,'人'],
+  (a,b,c)=>[`果園第一天摘了 ${a} 顆橘子，第二天摘了 ${b} 顆，<br>第三天摘了 ${c} 顆。一共摘了幾顆？`,'顆'],
+  (a,b,c)=>[`小明有 ${a} 張貼紙，媽媽給他 ${b} 張，<br>姊姊又給他 ${c} 張。現在有幾張？`,'張'],
+ ],
+ sub:[
+  (a,b,c)=>[`媽媽有 ${a} 元，買麵包花了 ${b} 元，<br>買牛奶花了 ${c} 元。還剩幾元？`,'元'],
+  (a,b,c)=>[`一盒有 ${a} 顆糖果，弟弟吃了 ${b} 顆，<br>妹妹吃了 ${c} 顆。還剩幾顆？`,'顆'],
+  (a,b,c)=>[`公車上有 ${a} 人，第一站下車 ${b} 人，<br>第二站又下車 ${c} 人。現在車上有幾人？`,'人'],
+ ],
+ addsub:[
+  (a,b,c)=>[`公車上有 ${a} 人，第一站上車 ${b} 人，<br>第二站下車 ${c} 人。現在車上有幾人？`,'人'],
+  (a,b,c)=>[`班上有 ${a} 本故事書，又買了 ${b} 本，<br>借給隔壁班 ${c} 本。現在有幾本？`,'本'],
+ ],
+ subadd:[
+  (a,b,c)=>[`圖書館有 ${a} 本漫畫，借出 ${b} 本，<br>又買進 ${c} 本。現在有幾本？`,'本'],
+  (a,b,c)=>[`停車場有 ${a} 輛車，開走 ${b} 輛，<br>又開進來 ${c} 輛。現在有幾輛？`,'輛'],
+ ],
+};
+function gen(kind){
+  let a,b,c,s1,s2,o1,o2;
+  if(kind==='add'){a=RI(10,50);b=RI(10,40);c=RI(10,40);o1='+';o2='+';s1=a+b;s2=s1+c;}
+  else if(kind==='sub'){a=RI(50,99);b=RI(10,30);c=RI(5,a-b-5);o1='−';o2='−';s1=a-b;s2=s1-c;}
+  else if(kind==='addsub'){a=RI(15,60);b=RI(10,30);c=RI(5,a+b-5);o1='+';o2='−';s1=a+b;s2=s1-c;}
+  else{a=RI(30,80);b=RI(10,a-10);c=RI(5,30);o1='−';o2='+';s1=a-b;s2=s1+c;}
+  const [text,unit]=pick(STORIES[kind])(a,b,c);
+  const steps=`第一步：${a} ${o1} ${b} = ${s1}，第二步：${s1} ${o2} ${c} = <b>${s2} ${unit}</b>`;
+  return {a,b,c,s1,s2,o1,o2,text,unit,steps};
+}
+function finalQ(kind){
+  const g=gen(kind);
+  const wrong2=g.o2==='+'?g.s1-g.c:g.s1+g.c; // 第二步算反
+  return {prompt:g.text,ans:g.s2,opts:numOpts(g.s2,[g.s1,wrong2>0?wrong2:g.s2+10,g.s2+10],' '+g.unit),miss:g.steps};
+}
+window.GAME={
+  title:'加減兩步驟',emoji:'🚌',sub:'二上・單元六：加法兩步驟、減法兩步驟、加減兩步驟',color:'#d6336c',bg:'#fff0f6',line:'#f7d6e6',
+  modes:[
+    {id:'add',icon:'➕',name:'加法兩步驟',desc:'又多了、又多了，現在有多少？'},
+    {id:'sub',icon:'➖',name:'減法兩步驟',desc:'用掉了、又用掉了，還剩多少？'},
+    {id:'mix',icon:'🔀',name:'加減兩步驟',desc:'有增加也有減少'},
+    {id:'first',icon:'1️⃣',name:'第一步算什麼？',desc:'讀題目，選出第一步的算式'},
+  ],
+  speedStars:[4,7,10],
+  make(m){
+    if(m==='add')return finalQ('add');
+    if(m==='sub')return finalQ('sub');
+    if(m==='mix')return finalQ(pick(['addsub','subadd']));
+    // 全部是加法的題目先算哪兩個都對，所以只出有減法的題目
+    const g=gen(pick(['sub','addsub','subadd']));
+    const flip=o=>o==='+'?'−':'+';
+    const calc=(x,o,y)=>o==='+'?x+y:x-y;
+    const eq=(x,o,y)=>{const v=calc(x,o,y);return v>0?`${x} ${o} ${y} = ${v}`:null;};
+    const right=eq(g.a,g.o1,g.b);
+    // 連減題先把 b、c 合起來也是對的方法，所以不放 b + c
+    const bc=(g.o1==='−'&&g.o2==='−')?null:`${g.b} + ${g.c} = ${g.b+g.c}`;
+    const cand=[eq(g.a,flip(g.o1),g.b),eq(g.a,flip(g.o2),g.c),bc].filter(x=>x&&x!==right);
+    const opts=[right,...[...new Set(cand)].slice(0,2)];
+    return {prompt:g.text+'<br><span style="font-size:18px;color:var(--main)">第一步要先算什麼？</span>',cols:1,ans:right,
+      opts:shuffle(opts).map(t=>({v:t,t})),miss:`先算 <b>${right}</b>，再算 ${g.s1} ${g.o2} ${g.c} = ${g.s2}`};
+  }
+};
+</script>
+<script src="engine.js?v=6"></script>
+<script src="zhuyin.js?v=6"></script>
+</body>
+</html>

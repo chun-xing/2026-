@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幾的幾倍</title>
+<meta name="description" content="二上單元七 7-1 練習遊戲：看圖說出幾的幾倍、幾的幾倍就是幾個幾、用連加算出來、選出正確的圖。答對有獎勵音效，手機平板打開就能玩。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="幾的幾倍｜二上單元七 7-1 練習遊戲">
+<meta property="og:description" content="看圖說出幾的幾倍、幾的幾倍就是幾個幾、用連加算出來、選出正確的圖。答對有獎勵音效，手機平板打開就能玩。">
+<meta property="og:image" content="https://chun115.github.io/2548/og-bei.png">
+<meta property="og:url" content="https://chun115.github.io/2548/bei.html">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<script>
+const ITEMS=[['🍎','個','蘋果','盤'],['🍓','顆','草莓','盒'],['🍪','片','餅乾','包'],['🐟','條','魚','缸'],['⭐','個','星星','排'],['🧁','個','杯子蛋糕','盒']];
+/* n 組，每組 k 個 */
+function groups(k,n,emo,small){
+  const sz=small?17:25,cols=k===4?2:Math.min(k,3);
+  const box=()=>`<div style="display:inline-grid;grid-template-columns:repeat(${cols},${sz+3}px);justify-content:center;align-content:center;gap:1px;padding:5px 6px;margin:3px;border:3px solid #c5b3f5;border-radius:12px;background:#faf7ff;font-size:${sz}px;line-height:1.1;white-space:normal">${Array.from({length:k},()=>`<span style="text-align:center">${emo}</span>`).join('')}</div>`;
+  return `<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;max-width:${small?280:400}px;white-space:normal">${Array.from({length:n},box).join('')}</div>`;
+}
+const PL=(k,n)=>`${k} 的 ${n} 倍`;
+/* 補滿 4 個不重複的「幾的幾倍」選項 */
+function plOpts(k,n,extra){const s=new Set([PL(k,n),...extra]);const more=[PL(n,k),PL(k,n+1),PL(k+1,n),PL(k,n>2?n-1:n+2)];for(const x of more){if(s.size>=4)break;s.add(x);}return shuffle([...s].slice(0,4)).map(t=>({v:t,t}));}
+const SUM=(k,n)=>Array(n).fill(k).join(' + ');
+function pairKN(max){let k=RI(2,5),n=RI(2,5);if(k===n&&Math.random()<.7)n=n===5?4:n+1;return [k,n];}
+
+window.GAME={
+  title:'幾的幾倍',emoji:'🍎',sub:'二上・單元七 7-1：認識「倍」',color:'#7048e8',bg:'#f4f0ff',line:'#e0d7fb',
+  intro:`<div style="font-weight:900;font-size:18px;margin-bottom:6px">📖 什麼是「幾的幾倍」？</div>
+    ${groups(3,4,'🍎',true)}
+    <div>一盤有 <b>3</b> 個，有 <b>4</b> 盤</div>
+    <div>➡️ 是 <b>4 個 3</b></div>
+    <div>➡️ 說成 <b style="color:#7048e8">3 的 4 倍</b></div>
+    <div>➡️ 3 + 3 + 3 + 3 = <b>12</b></div>
+    <div style="margin-top:6px;color:#6b6280;font-size:15px">口訣：<b>一份有幾個</b>，寫在「的」前面；<b>有幾份</b>，寫在「倍」前面。</div>`,
+  modes:[
+    {id:'say',icon:'👀',name:'看圖說說看',desc:'一份有幾個？有幾份？是幾的幾倍？'},
+    {id:'many',icon:'🔁',name:'幾的幾倍＝幾個幾',desc:'3 的 4 倍，就是幾個 3？'},
+    {id:'add',icon:'➕',name:'用加法算算看',desc:'3 的 4 倍是 3 + 3 + 3 + 3'},
+    {id:'pic',icon:'🖼️',name:'哪一張圖對？',desc:'小心！3 的 4 倍和 4 的 3 倍不一樣'},
+    {id:'bar',icon:'📏',name:'紙條的幾倍',desc:'藍紙條是紅紙條的幾倍？'},
+    {id:'story',icon:'📖',name:'生活應用題',desc:'一盒有 4 個，3 盒是幾的幾倍？'},
+  ],
+  speedStars:[5,9,13],
+  make(m){
+    const [k,n]=pairKN();const [emo,unit,name,grp]=pick(ITEMS);
+    if(m==='say'){
+      const sub=R(3);
+      if(sub===0)return {prompt:`一${grp}有幾${unit}？`,visual:groups(k,n,emo),ans:k,opts:numOpts(k,[n,k*n],' '+unit,1),miss:`數一${grp}就好：一${grp}有 <b>${k} ${unit}</b>（一共有 ${n} ${grp}）`};
+      if(sub===1)return {prompt:`一${grp} ${k} ${unit}，一共有幾${grp}？`,visual:groups(k,n,emo),ans:n,opts:numOpts(n,[k,k*n],' '+grp,1),miss:`數框框：一共有 <b>${n} ${grp}</b>`};
+      return {prompt:'這是幾的幾倍？',visual:groups(k,n,emo),ans:PL(k,n),opts:plOpts(k,n,[PL(n,k)]),
+        miss:`一${grp}有 ${k} ${unit}，有 ${n} ${grp}，是 <b>${PL(k,n)}</b>（不是 ${n} 的 ${k} 倍）`};
+    }
+    if(m==='many'){
+      if(Math.random()<.5)return {prompt:`${PL(k,n)}<br>就是幾個 ${k}？`,ans:n,opts:numOpts(n,[k,k*n],' 個',1),miss:`${PL(k,n)} 就是 <b>${n} 個 ${k}</b>`};
+      return {prompt:`${n} 個 ${k}<br>可以說成什麼？`,ans:PL(k,n),opts:plOpts(k,n,[PL(n,k)]),miss:`${n} 個 ${k} 就是 <b>${PL(k,n)}</b>`};
+    }
+    if(m==='add'){
+      if(Math.random()<.5){
+        const right=SUM(k,n),wr=[SUM(n,k),`${k} + ${n}`,SUM(k,n+1),SUM(k,n>2?n-1:n+2),SUM(k+1,n)];
+        const s=new Set([right,...wr].filter((x,i,a)=>a.indexOf(x)===i));
+        return {prompt:`${PL(k,n)}<br>要用哪一個算式算？`,cols:1,ans:right,opts:shuffle([...s].slice(0,4)).map(t=>({v:t,t})),miss:`${PL(k,n)} 是 ${n} 個 ${k}，<b>${right}</b> = ${k*n}`};
+      }
+      return {prompt:`${PL(k,n)}是多少？`,visual:groups(k,n,emo),ans:k*n,opts:numOpts(k*n,[k+n,k*(n-1),k*(n+1)],'',1),
+        miss:`${SUM(k,n)} = <b>${k*n}</b>`};
+    }
+    if(m==='pic'){
+      const target=Math.random()<.5;let k2=k,n2=n;if(k2===n2){n2=k2+1;}
+      const pics=[[k2,n2],[n2,k2],[k2,n2===2?3:n2-1]];
+      const ask=PL(k2,n2);
+      const opts=shuffle(pics.map(([a,b])=>({v:`${a}x${b}`,t:`<div style="pointer-events:none">${groups(a,b,emo,true)}</div>`})));
+      return {prompt:`哪一張圖是 <span style="color:var(--main)">${ask}</span>？`,cols:1,ans:`${k2}x${n2}`,opts,
+        miss:`${ask}：每一份有 <b>${k2}</b> 個，有 <b>${n2}</b> 份`};
+    }
+    if(m==='bar'){
+      const red=RI(2,4);const segW=Math.min(red*22,Math.floor(240/n));
+      const seg=(c,len,lab)=>`<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><b style="flex:none;width:34px;text-align:right">${lab}</b>${Array.from({length:len},()=>`<div style="flex:none;width:${segW}px;height:26px;background:${c};border:2px solid #fff;border-radius:4px"></div>`).join('')}</div>`;
+      const vis=`<div>${seg('#ff6b6b',1,'紅')}${seg('#4dabf7',n,'藍')}</div>`;
+      return {prompt:'藍紙條是紅紙條的幾倍？',visual:vis,ans:n,opts:numOpts(n,[n+1,n-1,red*n],' 倍',1),miss:`藍紙條是 ${n} 條紅紙條接起來的，是紅紙條的 <b>${n} 倍</b>`};
+    }
+    // story
+    const sub=R(2);
+    if(sub===0){
+      return {prompt:`一${grp}${name}有 ${k} ${unit}，<br>${n} ${grp}是幾的幾倍？`,ans:PL(k,n),opts:plOpts(k,n,[PL(n,k)]),miss:`一${grp} ${k} ${unit}、有 ${n} ${grp} → <b>${PL(k,n)}</b>`};}
+    return {prompt:`一${grp}${name}有 ${k} ${unit}，<br>${n} ${grp}一共有幾${unit}？`,ans:k*n,opts:numOpts(k*n,[k+n,k*(n-1)],' '+unit,1),
+      miss:`${PL(k,n)}：${SUM(k,n)} = <b>${k*n} ${unit}</b>`};
+  }
+};
+</script>
+<script src="engine.js?v=6"></script>
+<script src="zhuyin.js?v=6"></script>
+</body>
+</html>
