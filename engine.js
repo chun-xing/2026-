@@ -45,6 +45,7 @@ h1{font-size:29px;font-weight:900;margin:6px 0 2px;text-align:center}
 .miss{margin-top:14px;background:#fff6f4;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.6}
 .miss div{padding:3px 0;border-bottom:1px dashed #f3d6cf}.miss div:last-child{border:none}
 .intro{background:#fffdf3;border:3px dashed var(--line);border-radius:18px;padding:14px;margin-bottom:16px;font-size:17px;line-height:1.8}
+.classbar .btn{margin-top:12px}
 .best{text-align:center;color:var(--soft);font-size:14px;margin-top:10px}
 .hidden{display:none!important}
 .fx{position:fixed;pointer-events:none;font-size:28px;animation:fly 1s forwards;z-index:9}
@@ -95,7 +96,7 @@ $('quit').onclick=()=>{clearInterval(timer);show('home');showBest();};
 $('home2').onclick=()=>{show('home');showBest();};
 $('again').onclick=()=>start(mode);
 
-function start(m){mode=m;qi=0;score=0;streak=0;misses=[];total=10;show('game');clearInterval(timer);
+function start(m){mode=m;qi=0;score=0;streak=0;misses=[];total=G.roundSize?Math.max(1,G.roundSize()):10;show('game');clearInterval(timer);
  if(m==='speed'){timeLeft=60;timer=setInterval(()=>{timeLeft--;hud();if(timeLeft<=0){clearInterval(timer);finish();}},1000);}
  next();}
 function hud(){
@@ -113,8 +114,16 @@ function next(){
  $('hint').textContent='';
  const o=$('opts');o.innerHTML='';
  o.className='opts'+(cur.opts.length===3?' three':'')+(cur.cols===1?' one':'');
+ $('classBar')&&$('classBar').remove();
+ if(isClass()&&mode!=='speed'){const cb=document.createElement('div');cb.id='classBar';cb.className='classbar';cb.innerHTML='<button class="btn" id="reveal">👀 看答案</button>';$('opts').after(cb);$('reveal').onclick=reveal;}
  cur.opts.forEach(x=>{const b=document.createElement('button');b.className='opt'+(String(x.t).length>6?' sm':'');b.innerHTML=x.t;b.dataset.v=x.v;b.onclick=()=>answer(b,x.v);o.appendChild(b);});
 }
+function isClass(){return document.body.classList.contains('classmode');}
+function reveal(){if(locked)return;locked=true;
+ [...$('opts').children].forEach(b=>{if(b.dataset.v===String(cur.ans))b.classList.add('right');});
+ $('hint').innerHTML='答案：'+cur.miss;if(cur.after)$('visual').innerHTML=cur.after;sfx('ok');qi++;hud();nextBtn();}
+function nextBtn(){const cb=$('classBar');if(!cb)return;cb.innerHTML=`<button class="btn" id="goNext">${qi>=total?'看結果 🏁':'下一題 ▶'}</button>`;
+ $('goNext').onclick=()=>{if(qi>=total)finish();else next();};}
 function answer(btn,v){
  if(locked)return;locked=true;
  const ok=String(v)===String(cur.ans);
@@ -123,16 +132,19 @@ function answer(btn,v){
   $('hint').textContent=streak>=5&&streak%5===0?`太厲害了！連對 ${streak} 題 🔥`:['答對了！','好棒！','厲害！','正確！','你好會！'][Math.floor(Math.random()*5)];burst(btn);
   if(cur.after)$('visual').innerHTML=cur.after;}
  else{btn.classList.add('wrong');streak=0;misses.push(cur.miss);
+  if(!G.noMistakeLog&&mode!=='speed'&&window.mistakeAdd)mistakeAdd({prompt:cur.prompt,visual:cur.visual||'',after:cur.after||'',opts:cur.opts,ans:cur.ans,miss:cur.miss,cols:cur.cols||0,big:!!cur.big,mode});
   [...$('opts').children].forEach(b=>{if(b.dataset.v===String(cur.ans))b.classList.add('right');});
   $('hint').innerHTML='沒關係，'+cur.miss;if(cur.after)$('visual').innerHTML=cur.after;}
+ G.onAnswer&&G.onAnswer(cur,ok);
  qi++;hud();
+ if(isClass()&&mode!=='speed'){nextBtn();return;}
  const wait=ok?(mode==='speed'?450:900):(mode==='speed'?1500:2400);
  setTimeout(()=>{if(mode==='speed'&&timeLeft<=0)return;if(mode!=='speed'&&qi>=total)finish();else next();},wait);
 }
 function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<3;i++){const s=document.createElement('div');s.className='fx';s.textContent=['⭐','✨','🌟'][i];s.style.left=(r.left+r.width/2-14+(i-1)*30)+'px';s.style.top=r.top+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1000);}}
 function finish(){clearInterval(timer);show('result');let stars,text;
  if(mode==='speed'){const b=best();const nb=score>b;if(nb)setBest(score);text=`60 秒內答對 ${score} 題！`+(nb?'<br>🏆 新紀錄！':`<br><small>最高紀錄 ${Math.max(b,score)} 題</small>`);stars=score>=(G.speedStars||[6,10,15])[2]?3:score>=(G.speedStars||[6,10,15])[1]?2:score>=(G.speedStars||[6,10,15])[0]?1:0;}
- else{text=`10 題答對 ${score} 題`;stars=score===10?3:score>=8?2:score>=5?1:0;}
+ else{text=`${total} 題答對 ${score} 題`;stars=score===total?3:score>=Math.ceil(total*.8)?2:score>=Math.ceil(total*.5)?1:0;}
  sfx(stars>=2?'win':'end');
   window.track&&(mode==='speed'?track('speed'):(track('finish'),stars>=2&&track('pass')));
   window.progressDone&&progressDone(mode,stars);

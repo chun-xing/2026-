@@ -382,6 +382,10 @@ function result(ok,btn){
     if(mode==='speed')synth&&synth.cancel();else speak('答對了！'+cur.sayAns);
   }else{
     streak=0;misses.push(cur.miss);
+    if(mode!=='speed'&&cur.kind==='choice'&&window.mistakeAdd){
+      const fix=h=>h.replace(/var\(--rim\)/g,'#9fd18b').replace(/var\(--face\)/g,'#fffdf5').replace(/var\(--hour\)/g,'#3b5bdb').replace(/var\(--min\)/g,'#e8590c').replace(/var\(--hl\)/g,'#ffd98a').replace(/var\(--tick\)/g,'#e03131').replace(/<svg class="clock" style="[^"]*"/g,'<svg style="width:min(38vw,150px);height:auto"').replace(/<svg class="clock[^"]*"/g,'<svg style="width:min(70vw,240px);height:auto"');
+      const vis=cur.html?fix(cur.html):(cur.clock?fix(clockSVG(cur.clock)):'');
+      mistakeAdd({prompt:cur.prompt,visual:vis,opts:cur.opts,ans:cur.ans,miss:cur.miss,mode});}
     $('hint').textContent='沒關係，'+cur.miss.replace(' → ','，是 ');
     speak('沒關係，'+cur.sayAns);
   }
@@ -410,7 +414,7 @@ function finish(){
   else m.classList.add('hidden');
 }
 </script>
-<script src="stats.js?v=3"></script>
-<script src="zhuyin.js?v=8"></script>
+<script src="stats.js?v=4"></script>
+<script src="zhuyin.js?v=9"></script>
 </body>
 </html>

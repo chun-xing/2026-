@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的錯題本</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<script>
+/* 錯題本：題目來自各遊戲答錯的題，答對兩次才拿掉 */
+const NAMES={num200:'200 以內的數',addsub:'二位數的加減法',cm:'認識公分',relation:'加減應用',capacity:'容量',twostep:'加減兩步驟',
+  bei:'幾的幾倍','2548':'2548 乘法',clock:'時間','3679':'3679 乘法',area:'面的大小比較'};
+let queue=[];
+function list(){return window.mistakeList?mistakeList():[];}
+const n0=(()=>{try{return (JSON.parse(localStorage.getItem('math2026-mistakes'))||[]).length}catch(e){return 0}})();
+window.GAME={
+  title:'我的錯題本',emoji:'📒',sub:'把答錯的題目再練一次，答對兩次就從錯題本拿掉',color:'#e8590c',bg:'#fff4f0',line:'#f5d3c6',
+  speed:false,noMistakeLog:true,
+  intro:n0?`<div style="text-align:center"><div style="font-size:40px">📒</div>錯題本裡有 <b style="font-size:22px;color:#e8590c">${n0}</b> 題<br><span style="color:#6b6280;font-size:15px">同一題答對兩次，就會從錯題本拿掉</span></div>`
+          :`<div style="text-align:center"><div style="font-size:40px">🎉</div><b>錯題本是空的，好厲害！</b><br><span style="color:#6b6280;font-size:15px">去玩遊戲吧，答錯的題目會自動收進來</span><br><a href="./" style="display:inline-block;margin-top:10px;font-weight:900;color:#e8590c">回遊戲目錄</a></div>`,
+  modes:n0?[{id:'review',icon:'🔁',name:'開始複習',desc:'一次最多 10 題'}]:[],
+  roundSize(){queue=list().slice();for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}queue=queue.slice(0,10);if(!queue.length){location.reload();}return queue.length;},
+  make(){
+    const q=queue.shift()||list()[0];
+    const opts=q.opts.slice();for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+    return {id:q.id,prompt:`<div style="font-size:13px;color:#e8590c;font-weight:700;margin-bottom:4px">📒 ${NAMES[q.game]||''}${q.ok?'・再答對 1 次就過關':''}</div>`+q.prompt,
+      visual:q.visual,after:q.after,opts,ans:q.ans,miss:q.miss,cols:q.cols,big:q.big};
+  },
+  onAnswer(q,ok){window.mistakeHit&&mistakeHit(q.id,ok);}
+};
+</script>
+<script src="engine.js?v=9"></script>
+<script src="stats.js?v=4"></script>
+<script src="zhuyin.js?v=9"></script>
+</body>
+</html>

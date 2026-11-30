@@ -38,13 +38,16 @@ img{height:20px;vertical-align:middle}
 <thead><tr><th style="text-align:left">遊戲</th><th>打開</th><th>完成一輪</th><th>闖關成功</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
+<h2 style="font-size:20px;margin:22px 0 4px;text-align:center">🙋 每位學生闖過幾關</h2>
+<p class="sub">依座號，全部 44 關。點一列可以看各遊戲闖過幾關。<br>座號人數：<select id="seatN" style="font-size:15px;border-radius:8px;padding:2px 6px"></select></p>
+<table><thead><tr><th>座號</th><th>闖過的關數</th></tr></thead><tbody id="seats"></tbody></table>
 <div class="note">
 <b>數字怎麼算：</b><br>
 ・<b>打開</b>：遊戲頁被打開一次就加 1（重新整理也會算）。<br>
 ・<b>完成一輪</b>：10 題全部做完一次加 1（60 秒快閃不算在內）。<br>
 ・<b>闖關成功</b>：10 題答對 8 題以上（兩顆星以上）加 1。<br>
 ・算的是「次數」，不是人數；同一個學生玩三次會算三次。<br>
-・成功率 ≈ 闖關成功 ÷ 完成一輪。
+・成功率 ≈ 闖關成功 ÷ 完成一輪。<br>・<b>每位學生</b>：學生第一次打開遊戲會選座號，闖過「新的一關」才加 1，同一關重玩不重複算。學生換手機或平板重新闖，可能會多算。
 </div>
 </div>
 </div>
@@ -59,7 +62,22 @@ const P='chun-xing-2026-math.';
 const G=[['index','🏠 遊戲目錄',''],['num200','單元一','200 以內的數'],['addsub','單元二','二位數的加減法'],['cm','單元三','認識公分'],['relation','單元四','加減應用'],
  ['capacity','單元五','容量'],['twostep','單元六','加減兩步驟'],['bei','單元七','幾的幾倍'],['2548','單元七','2548 乘法'],['clock','單元八','時間'],['3679','單元九','3679 乘法'],['area','單元十','面的大小比較']];
 const badge=(k,c)=>`<img alt="" referrerpolicy="no-referrer" src="https://kounter.kerolloz.dev/badge/${P}${k}?silent=true&label=&color=${c}&t=${Date.now()}" onerror="this.replaceWith('—')">`;
-function render(){document.getElementById('rows').innerHTML=G.map(([k,u,t])=>`<tr><td class="g">${t?`${t}<small>${u}</small>`:u}</td>
+const GAMES=[['num200','200 以內的數',5],['addsub','二位數加減',4],['cm','認識公分',4],['relation','加減應用',4],['capacity','容量',3],['twostep','加減兩步驟',4],
+ ['bei','幾的幾倍',6],['2548','2548 乘法',2],['clock','時間',6],['3679','3679 乘法',2],['area','面的大小',4]];
+function renderSeats(){
+  const sel=document.getElementById('seatN');let N=30;try{N=+localStorage.getItem('math2026-seatN')||30}catch(e){}
+  if(!sel.options.length){for(let i=10;i<=40;i++)sel.add(new Option(i+' 人',i));sel.onchange=()=>{try{localStorage.setItem('math2026-seatN',sel.value)}catch(e){}renderSeats();};}
+  sel.value=N;
+  const tb=document.getElementById('seats');tb.innerHTML='';
+  for(let i=1;i<=N;i++){
+    const tr=document.createElement('tr');tr.style.cursor='pointer';
+    tr.innerHTML=`<td style="font-weight:900">${i} 號</td><td>${badge('seat'+i+'.total','7048e8')} <span style="color:#6b6280;font-size:12px">/ 44 關 ▾</span></td>`;
+    const ex=document.createElement('tr');ex.style.display='none';
+    tr.onclick=()=>{if(ex.style.display==='none'){if(!ex.dataset.f){ex.innerHTML=`<td colspan="2" style="text-align:left;background:#fffdf6">${GAMES.map(([k,n,c])=>`<div style="display:flex;justify-content:space-between;padding:3px 4px;font-size:13px"><span>${n}</span><span>${badge('seat'+i+'.'+k,'27ae60')} / ${c}</span></div>`).join('')}</td>`;ex.dataset.f=1;}ex.style.display='';}else ex.style.display='none';};
+    tb.appendChild(tr);tb.appendChild(ex);
+  }
+}
+function render(){renderSeats();document.getElementById('rows').innerHTML=G.map(([k,u,t])=>`<tr><td class="g">${t?`${t}<small>${u}</small>`:u}</td>
  <td>${badge(k+'.open','5b7cfa')}</td><td>${k==='index'?'':badge(k+'.finish','f08c00')}</td><td>${k==='index'?'':badge(k+'.pass','27ae60')}</td></tr>`).join('');}
 if(ok)unlock();
 </script>
