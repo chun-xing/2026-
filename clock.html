@@ -402,6 +402,7 @@ function finish(){
   $('rIcon').textContent=['💪','👍','🎉','🏆'][stars];
   sfx(stars>=2?'win':'end');
   window.track&&(mode==='speed'?track('speed'):(track('finish'),stars>=2&&track('pass')));
+  window.progressDone&&progressDone(mode,stars);
   $('rScore').innerHTML=text;$('rStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
   speak(mode==='speed'?`時間到！你答對了${score}題`:`你答對了${score}題，`+['再加油喔','不錯喔','好棒','滿分，太厲害了'][stars],1);
   const m=$('rMiss');
@@ -409,7 +410,7 @@ function finish(){
   else m.classList.add('hidden');
 }
 </script>
-<script src="stats.js?v=1"></script>
-<script src="zhuyin.js?v=6"></script>
+<script src="stats.js?v=2"></script>
+<script src="zhuyin.js?v=7"></script>
 </body>
 </html>

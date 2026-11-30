@@ -75,7 +75,7 @@ let mode,qi,score,streak,total,timeLeft,timer,cur,locked,misses,ac;
 
 const modes=[...G.modes];
 if(G.speed!==false)modes.push({id:'speed',icon:'⚡',name:'60 秒快閃',desc:'所有題型混在一起，一分鐘能答對幾題？'});
-modes.forEach(m=>{const b=document.createElement('button');b.className='mode';b.innerHTML=`<span class="ic">${m.icon}</span><div><b>${m.name}</b><span>${m.desc}</span></div>`;b.onclick=()=>start(m.id);$('modes').appendChild(b);});
+modes.forEach(m=>{const b=document.createElement('button');b.className='mode';b.innerHTML=`<span class="ic">${m.icon}</span><div><b>${m.name}</b><span>${m.desc}</span></div>`;b.dataset.mode=m.id;b.onclick=()=>start(m.id);$('modes').appendChild(b);});
 
 function sfx(type){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t0=ac.currentTime;
  const note=(f,t,d,w,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=w||'triangle';o.frequency.setValueAtTime(f,t0+t);g.gain.setValueAtTime(.0001,t0+t);g.gain.exponentialRampToValueAtTime(v||.2,t0+t+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+t+d);o.connect(g);g.connect(ac.destination);o.start(t0+t);o.stop(t0+t+d+.03);};
@@ -135,6 +135,7 @@ function finish(){clearInterval(timer);show('result');let stars,text;
  else{text=`10 題答對 ${score} 題`;stars=score===10?3:score>=8?2:score>=5?1:0;}
  sfx(stars>=2?'win':'end');
   window.track&&(mode==='speed'?track('speed'):(track('finish'),stars>=2&&track('pass')));
+  window.progressDone&&progressDone(mode,stars);
  $('rIcon').textContent=['💪','👍','🎉','🏆'][stars];$('rScore').innerHTML=text;$('rStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
  const m=$('rMiss');if(misses.length){m.innerHTML='<b>📝 再記一次：</b>'+[...new Set(misses)].map(x=>`<div>${x}</div>`).join('');m.classList.remove('hidden');}else m.classList.add('hidden');}
 })();
