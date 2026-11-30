@@ -56,7 +56,7 @@
     if(!LEVELS[game]||!LEVELS[game].includes(mode))return;
     const p=load();const was=!!(p[game]&&p[game][mode]);
     const before=count(p,game),beforeAll=allCount(p);
-    if(stars>=2){p[game]=p[game]||{};p[game][mode]=true;save(p);if(!was)window.seatPass&&seatPass(game);}
+    if(stars>=2){p[game]=p[game]||{};p[game][mode]=true;save(p);if(!was){window.seatPass&&seatPass(game);window.classPass&&classPass();}}
     const res=document.getElementById('result');if(!res)return;
     let msg=document.getElementById('passMsg');
     if(!msg){msg=document.createElement('div');msg.id='passMsg';const st=document.getElementById('rStars');st&&st.parentNode.insertBefore(msg,st.nextSibling);}
@@ -293,4 +293,29 @@
     else if(game!=='teacher'&&game!=='review'&&document.getElementById('home'))setTimeout(()=>askSeat(false),600);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+/* ===== 全班一起闖關：只算全班總數，不列名字 ===== */
+(function(){
+  const K='chun-xing-2026-math.class.total';
+  window.classPass=function(){try{const i=new Image();i.referrerPolicy='no-referrer';i.src='https://kounter.kerolloz.dev/badge/'+K+'?t='+Date.now();}catch(e){}};
+  function render(){
+    const list=document.getElementById('list');if(!list)return;
+    let box=document.getElementById('classBox');
+    if(!box){box=document.createElement('div');box.id='classBox';
+      box.style.cssText='background:linear-gradient(135deg,#e7f5ff,#f3f0ff);border:3px solid #c5d9f5;border-radius:18px;padding:12px 14px;margin-bottom:14px;text-align:center';
+      const anchor=document.getElementById('album')||list;anchor.parentNode.insertBefore(box,anchor);}
+    const img=`<img alt="" referrerpolicy="no-referrer" style="height:24px;vertical-align:middle" src="https://kounter.kerolloz.dev/badge/${K}?silent=true&label=&color=7048e8&style=for-the-badge&t=${Date.now()}" onerror="this.closest('#classBox').style.display='none'">`;
+    box.innerHTML=`<div style="font-size:28px">🤝</div><div style="font-weight:900;font-size:17px;line-height:1.9">全班已經一起闖過 ${img} 關！</div><div style="font-size:13px;color:#6b6280">每個人闖過一關新的關卡，全班就加 1</div>`;
+    // 讀得到數字時，換成大字＋下一個目標
+    fetch('https://kounter.kerolloz.dev/count/'+K,{referrerPolicy:'no-referrer'}).then(r=>r.json()).then(d=>{
+      const n=+d.count;if(!isFinite(n))return;
+      const goals=[50,100,200,300,500,800,1000,1320,2000];const g=goals.find(x=>x>n)||n+500;const prev=[0,...goals].filter(x=>x<=n).pop();
+      box.innerHTML=`<div style="font-size:28px">🤝</div><div style="font-weight:900;font-size:17px">全班已經一起闖過</div>
+        <div style="font-weight:900;font-size:40px;color:#7048e8;line-height:1.1">${n} <span style="font-size:18px">關</span></div>
+        <div style="height:12px;background:#dfe7f5;border-radius:99px;overflow:hidden;margin:8px 0 4px"><i style="display:block;height:100%;width:${Math.min(100,(n-prev)/(g-prev)*100)}%;background:linear-gradient(90deg,#7048e8,#4dabf7)"></i></div>
+        <div style="font-size:14px;color:#6b6280">下一個目標：全班 ${g} 關，還差 ${g-n} 關！加油！</div>`;
+    }).catch(()=>{});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
 })();

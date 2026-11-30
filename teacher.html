@@ -59,7 +59,7 @@ let ok=false;try{ok=localStorage.getItem(LK)===H}catch(e){}
 document.getElementById('pwf').onsubmit=async e=>{e.preventDefault();const v=document.getElementById('pw').value.trim();
   if(await sha(SALT+v)===H){try{localStorage.setItem(LK,H)}catch(e){}unlock();}else{document.getElementById('pwmsg').textContent='密碼不對，請再試一次';}};
 const P='chun-xing-2026-math.';
-const G=[['index','🏠 遊戲目錄',''],['num200','單元一','200 以內的數'],['addsub','單元二','二位數的加減法'],['cm','單元三','認識公分'],['relation','單元四','加減應用'],
+const G=[['class.total-x','🤝 全班一起闖過的關數',''],['index','🏠 遊戲目錄',''],['num200','單元一','200 以內的數'],['addsub','單元二','二位數的加減法'],['cm','單元三','認識公分'],['relation','單元四','加減應用'],
  ['capacity','單元五','容量'],['twostep','單元六','加減兩步驟'],['bei','單元七','幾的幾倍'],['2548','單元七','2548 乘法'],['clock','單元八','時間'],['3679','單元九','3679 乘法'],['area','單元十','面的大小比較']];
 const badge=(k,c)=>`<img alt="" referrerpolicy="no-referrer" src="https://kounter.kerolloz.dev/badge/${P}${k}?silent=true&label=&color=${c}&t=${Date.now()}" onerror="this.replaceWith('—')">`;
 const GAMES=[['num200','200 以內的數',5],['addsub','二位數加減',4],['cm','認識公分',4],['relation','加減應用',4],['capacity','容量',3],['twostep','加減兩步驟',4],
@@ -78,7 +78,7 @@ function renderSeats(){
   }
 }
 function render(){renderSeats();document.getElementById('rows').innerHTML=G.map(([k,u,t])=>`<tr><td class="g">${t?`${t}<small>${u}</small>`:u}</td>
- <td>${badge(k+'.open','5b7cfa')}</td><td>${k==='index'?'':badge(k+'.finish','f08c00')}</td><td>${k==='index'?'':badge(k+'.pass','27ae60')}</td></tr>`).join('');}
+ ${k==='class.total-x'?`<td colspan="3">${badge('class.total','7048e8')} 關</td></tr>`:`<td>${badge(k+'.open','5b7cfa')}</td><td>${k==='index'?'':badge(k+'.finish','f08c00')}</td><td>${k==='index'?'':badge(k+'.pass','27ae60')}</td></tr>`}`).join('');}
 if(ok)unlock();
 </script>
 </body>
