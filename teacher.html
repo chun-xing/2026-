@@ -28,7 +28,7 @@ img{height:20px;vertical-align:middle}
 <div id="lock" style="max-width:340px;margin:40px auto;background:#fff;border:3px solid #efe3cc;border-radius:20px;padding:24px;text-align:center">
 <div style="font-size:44px">🔒</div><h2 style="margin:6px 0 4px">老師專用</h2>
 <p style="color:#6b6280;font-size:14px;margin:0 0 14px">請輸入老師密碼</p>
-<form id="pwf"><input id="pw" type="password" inputmode="numeric" autocomplete="current-password" style="width:100%;box-sizing:border-box;font-size:22px;padding:10px;border:3px solid #efe3cc;border-radius:12px;text-align:center;letter-spacing:4px">
+<form id="pwf"><input id="pw" type="password" autocapitalize="off" autocorrect="off" autocomplete="current-password" style="width:100%;box-sizing:border-box;font-size:22px;padding:10px;border:3px solid #efe3cc;border-radius:12px;text-align:center;letter-spacing:4px">
 <button style="margin-top:12px;width:100%;border:none;border-radius:12px;padding:12px;font:900 17px 'Noto Sans TC';background:#7048e8;color:#fff">進入</button></form>
 <p id="pwmsg" style="color:#e74c3c;font-weight:700;min-height:20px;margin:10px 0 0"></p></div>
 <div id="content" style="display:none">
@@ -49,7 +49,7 @@ img{height:20px;vertical-align:middle}
 </div>
 </div>
 <script>
-const H='134361a3cf89bc9159ff1be46865e1156b30b6f3d43e32c039c03a22a499f037',SALT='math2026-teacher:',LK='math2026-teacher-ok';
+const H='f247c89d33d3a8c0ad2b47b54b42ecb063de5f6911f659923259a2ef44d2366d',SALT='math2026-teacher:',LK='math2026-teacher-ok';
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 function unlock(){document.getElementById('lock').style.display='none';document.getElementById('content').style.display='block';render();}
 let ok=false;try{ok=localStorage.getItem(LK)===H}catch(e){}
