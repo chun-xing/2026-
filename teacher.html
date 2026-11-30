@@ -25,6 +25,13 @@ img{height:20px;vertical-align:middle}
 <body>
 <div class="wrap">
 <a class="back" href="./">← 遊戲目錄</a>
+<div id="lock" style="max-width:340px;margin:40px auto;background:#fff;border:3px solid #efe3cc;border-radius:20px;padding:24px;text-align:center">
+<div style="font-size:44px">🔒</div><h2 style="margin:6px 0 4px">老師專用</h2>
+<p style="color:#6b6280;font-size:14px;margin:0 0 14px">請輸入老師密碼</p>
+<form id="pwf"><input id="pw" type="password" inputmode="numeric" autocomplete="current-password" style="width:100%;box-sizing:border-box;font-size:22px;padding:10px;border:3px solid #efe3cc;border-radius:12px;text-align:center;letter-spacing:4px">
+<button style="margin-top:12px;width:100%;border:none;border-radius:12px;padding:12px;font:900 17px 'Noto Sans TC';background:#7048e8;color:#fff">進入</button></form>
+<p id="pwmsg" style="color:#e74c3c;font-weight:700;min-height:20px;margin:10px 0 0"></p></div>
+<div id="content" style="display:none">
 <h1>👩‍🏫 老師看統計</h1>
 <p class="sub">每個遊戲被打開、玩完、闖關成功的次數（看這一頁不會增加次數）</p>
 <table>
@@ -40,13 +47,21 @@ img{height:20px;vertical-align:middle}
 ・成功率 ≈ 闖關成功 ÷ 完成一輪。
 </div>
 </div>
+</div>
 <script>
+const H='134361a3cf89bc9159ff1be46865e1156b30b6f3d43e32c039c03a22a499f037',SALT='math2026-teacher:',LK='math2026-teacher-ok';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function unlock(){document.getElementById('lock').style.display='none';document.getElementById('content').style.display='block';render();}
+let ok=false;try{ok=localStorage.getItem(LK)===H}catch(e){}
+document.getElementById('pwf').onsubmit=async e=>{e.preventDefault();const v=document.getElementById('pw').value.trim();
+  if(await sha(SALT+v)===H){try{localStorage.setItem(LK,H)}catch(e){}unlock();}else{document.getElementById('pwmsg').textContent='密碼不對，請再試一次';}};
 const P='chun-xing-2026-math.';
 const G=[['index','🏠 遊戲目錄',''],['num200','單元一','200 以內的數'],['addsub','單元二','二位數的加減法'],['cm','單元三','認識公分'],['relation','單元四','加減應用'],
  ['capacity','單元五','容量'],['twostep','單元六','加減兩步驟'],['bei','單元七','幾的幾倍'],['2548','單元七','2548 乘法'],['clock','單元八','時間'],['3679','單元九','3679 乘法'],['area','單元十','面的大小比較']];
 const badge=(k,c)=>`<img alt="" referrerpolicy="no-referrer" src="https://kounter.kerolloz.dev/badge/${P}${k}?silent=true&label=&color=${c}&t=${Date.now()}" onerror="this.replaceWith('—')">`;
-document.getElementById('rows').innerHTML=G.map(([k,u,t])=>`<tr><td class="g">${t?`${t}<small>${u}</small>`:u}</td>
- <td>${badge(k+'.open','5b7cfa')}</td><td>${k==='index'?'':badge(k+'.finish','f08c00')}</td><td>${k==='index'?'':badge(k+'.pass','27ae60')}</td></tr>`).join('');
+function render(){document.getElementById('rows').innerHTML=G.map(([k,u,t])=>`<tr><td class="g">${t?`${t}<small>${u}</small>`:u}</td>
+ <td>${badge(k+'.open','5b7cfa')}</td><td>${k==='index'?'':badge(k+'.finish','f08c00')}</td><td>${k==='index'?'':badge(k+'.pass','27ae60')}</td></tr>`).join('');}
+if(ok)unlock();
 </script>
 </body>
 </html>
