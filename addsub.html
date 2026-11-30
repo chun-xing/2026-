@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <title>二位數的加減法</title>
-<meta name="description" content="二上單元二練習遊戲：二位數直式加法、減法（含進位、退位）、等於大於小於。答對有獎勵音效，手機平板打開就能玩。">
+<meta name="description" content="二上單元二練習遊戲：二位數直式加法、減法（含進位、退位）、等於大於小於、判斷要加還是減。答對有獎勵音效，手機平板打開就能玩。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="二位數的加減法｜二上單元二練習遊戲">
-<meta property="og:description" content="二位數直式加法、減法（含進位、退位）、等於大於小於。答對有獎勵音效，手機平板打開就能玩。">
+<meta property="og:description" content="二位數直式加法、減法（含進位、退位）、等於大於小於、判斷要加還是減。答對有獎勵音效，手機平板打開就能玩。">
 <meta property="og:image" content="https://chun-xing.github.io/2026-/og-addsub.png">
 <meta property="og:url" content="https://chun-xing.github.io/2026-/addsub.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -43,6 +43,30 @@ function subQ(){
 }
 function expr(){const k=R(2);if(k===0){const [a,b]=genAdd(R(2)===0);return {t:`${a} + ${b}`,v:a+b};}const [a,b]=genSub(R(2)===0);return {t:`${a} − ${b}`,v:a-b};}
 
+/* 要加還是減：選出正確的算式 */
+const PICK=[
+ // [題目, 'add' 或 'sub', 為什麼]
+ (a,b)=>[`盒子裡有 ${a} 顆糖果，<br>又放進 ${b} 顆，現在有幾顆？`,'add','「又放進」是變多了，用<b>加法</b>'],
+ (a,b)=>[`哥哥有 ${a} 張貼紙，弟弟有 ${b} 張，<br>兩人一共有幾張？`,'add','「一共」是合起來，用<b>加法</b>'],
+ (a,b)=>[`小美有 ${a} 元，媽媽又給她 ${b} 元，<br>現在有幾元？`,'add','「又給她」是變多了，用<b>加法</b>'],
+ (a,b)=>[`操場上有 ${a} 個男生、${b} 個女生，<br>一共有幾個人？`,'add','男生和女生合起來，用<b>加法</b>'],
+ (a,b)=>[`紅花有 ${a} 朵，白花比紅花多 ${b} 朵，<br>白花有幾朵？`,'add','白花比紅花多，白花 = 紅花 + 多的，用<b>加法</b>'],
+ (a,b)=>[`停車場有 ${a} 輛車，開走了 ${b} 輛，<br>還剩幾輛？`,'sub','「開走、還剩」是變少了，用<b>減法</b>'],
+ (a,b)=>[`哥哥有 ${a} 張貼紙，弟弟有 ${b} 張，<br>哥哥比弟弟多幾張？`,'sub','「比…多幾」是比較，用大的減小的，用<b>減法</b>'],
+ (a,b)=>[`班上要摺 ${a} 隻紙鶴，已經摺了 ${b} 隻，<br>還要摺幾隻？`,'sub','「還要幾」是還差多少，用<b>減法</b>'],
+ (a,b)=>[`一條繩子長 ${a} 公分，剪掉 ${b} 公分，<br>剩下幾公分？`,'sub','「剪掉、剩下」是變少了，用<b>減法</b>'],
+ (a,b)=>[`鉛筆 ${a} 元，尺比鉛筆便宜 ${b} 元，<br>尺是幾元？`,'sub','尺比較便宜，尺 = 鉛筆 − 便宜的，用<b>減法</b>'],
+ (a,b)=>[`書架上有 ${a} 本書，借走了 ${b} 本，<br>書架上還有幾本？`,'sub','「借走、還有」是變少了，用<b>減法</b>'],
+];
+function pickQ(){
+  const a=RI(30,90),b=RI(11,Math.min(a-5,49));
+  const [text,op,why]=pick(PICK)(a,b);
+  const plus=`${a} + ${b}`,minus=`${a} − ${b}`,rev=`${b} − ${a}`;
+  const ans=op==='add'?plus:minus;
+  const opts=[plus,minus];if(op==='sub'&&Math.random()<.5)opts.push(rev);
+  return {prompt:text+'<br><span style="font-size:18px;color:var(--main)">要用哪一個算式？</span>',cols:1,ans,
+    opts:shuffle(opts).map(t=>({v:t,t})),miss:`${why}：<b>${ans}</b>`+(op==='sub'?'（大的數寫前面）':'')};
+}
 window.GAME={
   title:'二位數的加減法',emoji:'➕',sub:'二上・單元二：直式加法、減法、＝＞＜',color:'#1c7ed6',bg:'#eef6ff',line:'#d0e4f7',
   modes:[
@@ -50,6 +74,7 @@ window.GAME={
     {id:'sub',icon:'➖',name:'直式減法',desc:'二位數減法，有時候要退位'},
     {id:'cmp',icon:'⚖️',name:'等於、大於、小於',desc:'先算一算，再選 ＞、＜ 或 ＝'},
     {id:'story',icon:'📖',name:'生活應用題',desc:'讀題目，算出答案'},
+    {id:'pick',icon:'🤔',name:'要加還是減？',desc:'讀題目，選出正確的算式（不用算答案）'},
   ],
   speedStars:[5,8,12],
   make(m){
@@ -64,6 +89,7 @@ window.GAME={
       return {prompt:`<span style="font-size:32px">${L.t} ○ ${r.t}</span>`,ans,opts:[{v:'>',t:'＞'},{v:'<',t:'＜'},{v:'=',t:'＝'}],
         miss:`${L.t} = ${L.v}${r.t.match(/[+−]/)?`，${r.t} = ${r.v}`:''}，所以 ${L.t} ${sym} ${r.t}`};
     }
+    if(m==='pick')return pickQ();
     const k=R(4);
     if(k===0){const [a,b]=genAdd(true);return {prompt:`圖書角有 ${a} 本故事書，<br>又放進 ${b} 本，現在有幾本？`,ans:a+b,opts:numOpts(a+b,[a-b>0?a-b:a+b+10,a+b-10],' 本'),miss:`${a} + ${b} = <b>${a+b}</b> 本`};}
     if(k===1){const [a,b]=genSub(true);return {prompt:`媽媽買了 ${a} 顆雞蛋，<br>用掉 ${b} 顆，還剩幾顆？`,ans:a-b,opts:numOpts(a-b,[a+b,a-b+10],' 顆'),miss:`${a} − ${b} = <b>${a-b}</b> 顆`};}
@@ -73,7 +99,7 @@ window.GAME={
 };
 </script>
 <script src="engine.js?v=9"></script>
-<script src="stats.js?v=6"></script>
-<script src="zhuyin.js?v=12"></script>
+<script src="stats.js?v=7"></script>
+<script src="zhuyin.js?v=13"></script>
 </body>
 </html>

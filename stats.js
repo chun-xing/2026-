@@ -11,7 +11,7 @@
 
 /* ===== 闖關進度：存在這台裝置的瀏覽器裡 ===== */
 (function(){
-  const LEVELS={num200:['blocks','place','money','compare','seq'],addsub:['add','sub','cmp','story'],cm:['measure','shift','calc','unit'],
+  const LEVELS={num200:['blocks','place','money','compare','seq'],addsub:['add','sub','cmp','story','pick'],cm:['measure','shift','calc','unit'],
     relation:['family','box','check','story'],capacity:['direct','units','keep'],twostep:['add','sub','mix','first'],
     bei:['say','many','add','pic','bar','story'],'2548':['practice','box'],clock:['read','set','quiz','hm','blank','elapsed'],
     '3679':['practice','box'],area:['overlap','count','compare','unit']};
@@ -128,7 +128,7 @@
     if(celebrate){fanfare();confetti(260);setTimeout(()=>confetti(200),900);}
     const o=overlay(`<div class="cert"><div style="font-size:40px">🏆</div><h1>獎　狀</h1>
       <div class="who">恭喜 <input id="certName" maxlength="8" placeholder="寫上名字" value="${name.replace(/"/g,'')}"> 同學</div>
-      <div class="body">完成二年級上學期數學<br><b>11 個遊戲、44 關</b>全部闖關成功<br>榮獲「<b style="color:#c26f00">數學闖關王</b>」</div>
+      <div class="body">完成二年級上學期數學<br><b>11 個遊戲、${Object.values(LEVELS).reduce((s,l)=>s+l.length,0)} 關</b>全部闖關成功<br>榮獲「<b style="color:#c26f00">數學闖關王</b>」</div>
       <div class="row">${ORDER.map(g=>STICKERS[g][0]).join('')}</div>
       <div class="date">${today()}</div>
       <p style="font-size:14px;color:#6b6280;margin:10px 0 0">📸 可以截圖給老師看喔！</p>
@@ -215,7 +215,7 @@
     num200:{_:'把數拆成「幾個百、幾個十、幾個一」。沒有的位要寫 0，例如 1 個百、0 個十、7 個一是 107。',
       money:'先數 100 元，再一個一個加上 50、10、5、1 元，不要只數有幾個錢幣。',compare:'先比百位，一樣再比十位，再一樣才比個位。',
       seq:'先看每次多了幾（1、2、5 或 10），再往下數。'},
-    addsub:{_:'直式要對齊位數，從個位開始算。',add:'個位加起來滿 10，就寫個位數字，再把 1 進到十位。',
+    addsub:{_:'直式要對齊位數，從個位開始算。',pick:'找題目裡的關鍵字：「又、一共、合起來」用加法；「用掉、還剩、比…多幾、還要幾」用減法。',add:'個位加起來滿 10，就寫個位數字，再把 1 進到十位。',
       sub:'個位不夠減，向十位借 1 個十（10），十位記得要少 1。',cmp:'先把算式的答案算出來，再比大小。'},
     cm:{_:'量長度要從 0 開始對齊。',shift:'不是從 0 開始時，數一數中間有幾格，不能直接看尾巴的數字。',
       unit:'用一樣的東西量，數量多的比較長；量同一個東西時，用的東西越長，數量越少。'},
