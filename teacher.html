@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老師看統計｜二年級數學遊戲屋</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff7e8;color:#2b2340;font-family:"Noto Sans TC",system-ui,sans-serif;display:flex;justify-content:center;padding:20px 10px 40px}
+.wrap{width:100%;max-width:640px}
+a.back{display:inline-block;padding:6px 14px;border-radius:999px;background:#fff;border:2px solid rgba(0,0,0,.08);color:#2b2340;font-weight:700;font-size:14px;text-decoration:none}
+h1{font-size:26px;margin:12px 0 4px;text-align:center}
+.sub{color:#6b6280;text-align:center;font-size:14px;margin:0 0 16px;line-height:1.6}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:3px solid #efe3cc;border-radius:18px;overflow:hidden}
+th,td{padding:9px 6px;text-align:center;border-bottom:1px solid #f1e8d6;font-size:14px}
+th{background:#fdf6e9;font-size:13px}
+td.g{text-align:left;font-weight:900;font-size:15px}
+td.g small{display:block;color:#6b6280;font-weight:500;font-size:12px}
+tr:last-child td{border-bottom:none}
+img{height:20px;vertical-align:middle}
+.note{margin-top:16px;background:#fff;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.8;color:#4a4458}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← 遊戲目錄</a>
+<h1>👩‍🏫 老師看統計</h1>
+<p class="sub">每個遊戲被打開、玩完、闖關成功的次數（看這一頁不會增加次數）</p>
+<table>
+<thead><tr><th style="text-align:left">遊戲</th><th>打開</th><th>完成一輪</th><th>闖關成功</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="note">
+<b>數字怎麼算：</b><br>
+・<b>打開</b>：遊戲頁被打開一次就加 1（重新整理也會算）。<br>
+・<b>完成一輪</b>：10 題全部做完一次加 1（60 秒快閃不算在內）。<br>
+・<b>闖關成功</b>：10 題答對 8 題以上（兩顆星以上）加 1。<br>
+・算的是「次數」，不是人數；同一個學生玩三次會算三次。<br>
+・成功率 ≈ 闖關成功 ÷ 完成一輪。
+</div>
+</div>
+<script>
+const P='chun-xing-2026-math.';
+const G=[['index','🏠 遊戲目錄',''],['num200','單元一','200 以內的數'],['addsub','單元二','二位數的加減法'],['cm','單元三','認識公分'],['relation','單元四','加減應用'],
+ ['capacity','單元五','容量'],['twostep','單元六','加減兩步驟'],['bei','單元七','幾的幾倍'],['2548','單元七','2548 乘法'],['clock','單元八','時間'],['3679','單元九','3679 乘法'],['area','單元十','面的大小比較']];
+const badge=(k,c)=>`<img alt="" referrerpolicy="no-referrer" src="https://kounter.kerolloz.dev/badge/${P}${k}?silent=true&label=&color=${c}&t=${Date.now()}" onerror="this.replaceWith('—')">`;
+document.getElementById('rows').innerHTML=G.map(([k,u,t])=>`<tr><td class="g">${t?`${t}<small>${u}</small>`:u}</td>
+ <td>${badge(k+'.open','5b7cfa')}</td><td>${k==='index'?'':badge(k+'.finish','f08c00')}</td><td>${k==='index'?'':badge(k+'.pass','27ae60')}</td></tr>`).join('');
+</script>
+</body>
+</html>

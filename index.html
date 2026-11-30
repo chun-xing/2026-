@@ -45,7 +45,7 @@ a.game:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
 
   <div class="list" id="list"></div>
 
-  <p class="foot">🎵 答對有獎勵音效，請把手機的靜音關掉<br>手機、平板、電腦都能玩</p>
+  <p class="foot">🎵 答對有獎勵音效，請把手機的靜音關掉<br>手機、平板、電腦都能玩<br><a href="teacher.html" style="color:#6b6280">👩‍🏫 老師看統計</a></p>
 </div>
 <script>
 const NUM=(d)=>`<div class="num">${d.split('').map((c,i)=>`<span style="background:${['#ff7a59','#2bb3a3','#5b7cfa','#f2b705'][i]}">${c}</span>`).join('')}</div>`;
@@ -67,6 +67,7 @@ document.getElementById('list').innerHTML=G.map(([h,u,t,d,ic,c,bg])=>`<a class="
   <div class="info"><span class="unit" style="background:${c}">${u}</span><b>${t}</b><span class="d">${d}</span></div>
   <div class="go">›</div></a>`).join('');
 </script>
+<script src="stats.js?v=1"></script>
 <script src="zhuyin.js?v=6"></script>
 </body>
 </html>

@@ -308,6 +308,7 @@ function finish(){
   $('rIcon').textContent=icon;
   $('rScore').innerHTML=text;
   sfx(stars>=2?'win':'end');
+  window.track&&(mode==='speed'?track('speed'):(track('finish'),stars>=2&&track('pass')));
   $('rStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
   const m=$('rMiss');
   if(misses.length){
@@ -322,6 +323,7 @@ function drawChart(){
     Array.from({length:9},(_,i)=>`${n} × ${i+1} = <b>${n*(i+1)}</b>`).join('<br>')+'</div>').join('');
 }
 </script>
+<script src="stats.js?v=1"></script>
 <script src="zhuyin.js?v=6"></script>
 </body>
 </html>

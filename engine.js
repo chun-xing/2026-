@@ -134,6 +134,7 @@ function finish(){clearInterval(timer);show('result');let stars,text;
  if(mode==='speed'){const b=best();const nb=score>b;if(nb)setBest(score);text=`60 秒內答對 ${score} 題！`+(nb?'<br>🏆 新紀錄！':`<br><small>最高紀錄 ${Math.max(b,score)} 題</small>`);stars=score>=(G.speedStars||[6,10,15])[2]?3:score>=(G.speedStars||[6,10,15])[1]?2:score>=(G.speedStars||[6,10,15])[0]?1:0;}
  else{text=`10 題答對 ${score} 題`;stars=score===10?3:score>=8?2:score>=5?1:0;}
  sfx(stars>=2?'win':'end');
+  window.track&&(mode==='speed'?track('speed'):(track('finish'),stars>=2&&track('pass')));
  $('rIcon').textContent=['💪','👍','🎉','🏆'][stars];$('rScore').innerHTML=text;$('rStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
  const m=$('rMiss');if(misses.length){m.innerHTML='<b>📝 再記一次：</b>'+[...new Set(misses)].map(x=>`<div>${x}</div>`).join('');m.classList.remove('hidden');}else m.classList.add('hidden');}
 })();
