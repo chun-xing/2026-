@@ -234,16 +234,17 @@
     area:{_:'比大小可以疊在一起比，或用一樣大的格子數一數，格子多的比較大。',unit:'格子大小不一樣，不能只比格數。'}
   };
   window.stuckCheck=function(mode,stars){
+    // 每一輪結束都顯示這一關的小撇步（過關、沒過關都有）
     const f=get(FK,{});const k=game+':'+mode;
-    if(stars>=2){delete f[k];put(FK,f);return;}
-    f[k]=(f[k]||0)+1;put(FK,f);
-    if(f[k]<2)return;
+    if(stars>=2)delete f[k];else f[k]=(f[k]||0)+1;put(FK,f);
     const h=(HINTS[game]&&(HINTS[game][mode]||HINTS[game]._));if(!h)return;
     const msg=document.getElementById('passMsg');if(!msg)return;
     const d=document.createElement('div');d.className='stuck';
-    d.innerHTML=`<div style="font-size:30px">💡</div><b>小撇步</b><div>${h}</div>`;
+    const title=stars>=2?'小撇步（記起來，下次更快）':(f[k]>=2?'小撇步（先看這個再挑戰）':'小撇步');
+    d.innerHTML=`<div style="font-size:30px">💡</div><b>${title}</b><div>${h}</div>`;
     msg.appendChild(d);
   };
+
   const css=document.createElement('style');css.textContent=`
   .stuck{background:#fff8d6;border:3px dashed #f2b705;border-radius:16px;padding:10px 12px;margin-top:10px;color:#5c4a00;font-size:16px;line-height:1.8;font-weight:700;text-align:left}
   .stuck b{display:block;text-align:center;font-size:18px;color:#c26f00}
