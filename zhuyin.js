@@ -13,7 +13,7 @@ body.nozy .zy svg.zp{display:none}
 body:not(.nozy) .opts.three .opt{font-size:19px!important;white-space:nowrap;padding-left:2px;padding-right:2px}
 body:not(.nozy) .opt{white-space:nowrap}
 body{padding-top:58px!important}
-#zyBtn{position:fixed;top:10px;right:10px;z-index:50;border:2px solid rgba(0,0,0,.1);background:#fff;border-radius:999px;padding:6px 12px;font:900 14px "Noto Sans TC",sans-serif;color:#2b2340;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+#zyBtn{position:absolute;top:10px;right:10px;z-index:50;border:2px solid rgba(0,0,0,.1);background:#fff;border-radius:999px;padding:6px 12px;font:900 14px "Noto Sans TC",sans-serif;color:#2b2340;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.08)}
 #zyBtn.on{background:#2b2340;color:#fff}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const CJK=/[\u4e00-\u9fff]/;

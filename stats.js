@@ -248,7 +248,7 @@
   .stuck{background:#fff8d6;border:3px dashed #f2b705;border-radius:16px;padding:10px 12px;margin-top:10px;color:#5c4a00;font-size:16px;line-height:1.8;font-weight:700;text-align:left}
   .stuck b{display:block;text-align:center;font-size:18px;color:#c26f00}
   .stuck>div:first-child{text-align:center}
-  #classBtn{position:fixed;top:10px;right:118px;z-index:50;border:2px solid rgba(0,0,0,.1);background:#fff;border-radius:999px;padding:6px 12px;font:900 14px "Noto Sans TC",sans-serif;color:#2b2340;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+  #classBtn{position:absolute;top:10px;right:118px;z-index:50;border:2px solid rgba(0,0,0,.1);background:#fff;border-radius:999px;padding:6px 12px;font:900 14px "Noto Sans TC",sans-serif;color:#2b2340;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.08)}
   #classBtn.on{background:#f08c00;color:#fff}
   body.classmode .wrap{max-width:900px!important}
   body.classmode .prompt{font-size:38px!important}
@@ -259,6 +259,20 @@
   body.classmode .hint{font-size:24px!important}
   body.classmode .visual{zoom:1.35}
   body.classmode svg.clock{width:min(80vw,420px)!important}
+  @media (max-width:600px){
+    #classBtn{display:none!important}
+    h1{font-size:clamp(22px,7vw,30px)!important}
+    .sub{font-size:clamp(12px,3.6vw,15px)!important}
+    .hud{gap:6px}
+    .pill{white-space:nowrap;font-size:clamp(11px,3.5vw,15px)!important;padding:4px 9px!important}
+    .prompt{font-size:clamp(17px,5.6vw,23px)!important}
+    .prompt.big{font-size:clamp(26px,10vw,44px)!important;white-space:nowrap}
+    .q{font-size:clamp(34px,12vw,56px)!important;white-space:nowrap}
+    .opt{font-size:clamp(18px,6.5vw,25px)!important}
+    .opts.three .opt{font-size:clamp(16px,5.2vw,22px)!important}
+    .mode b{font-size:clamp(15px,4.6vw,17px)!important}
+    .card{padding:clamp(12px,4vw,20px)!important}
+  }
   .seatTag{text-align:center;font-size:14px;color:#6b6280;margin:-8px 0 14px}
   .seatTag button{border:none;background:none;color:#7048e8;font-weight:700;text-decoration:underline;cursor:pointer;font-size:14px}
   .mbook{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:#fff;border:3px solid #f5c2c2;border-radius:22px;padding:12px 16px;box-shadow:0 5px 0 #f5c2c2;margin-bottom:14px}
