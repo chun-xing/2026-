@@ -391,7 +391,7 @@ function result(ok,btn){
     speak('沒關係，'+cur.sayAns);
   }
   qi++;updateHud();
-  const wait=ok?(mode==='speed'?400:(voiceOn?2100:800)):(mode==='speed'?(voiceOn?2000:1000):(voiceOn?2800:1800));
+  const wait=ok?(mode==='speed'?400:(voiceOn?2100:800)):(mode==='speed'?1800:5000);
   setTimeout(()=>{if(mode==='speed'&&timeLeft<=0)return;if(mode!=='speed'&&qi>=total)finish();else next();},wait);
 }
 

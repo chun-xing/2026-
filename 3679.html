@@ -278,7 +278,7 @@ function answer(btn,v){
     if(mode!=='speed'&&window.mistakeAdd)mistakeAdd({prompt:`<span style="font-size:44px">${cur.text}</span>`,visual:'',opts:[...$('opts').children].map(b=>({v:+b.textContent.replace(/[^0-9]/g,''),t:b.textContent.replace(/[^0-9]/g,'')})),ans:cur.ans,miss:cur.full,mode});
   }
   qi++;updateBar();
-  const wait=ok?(mode==='speed'?350:(voiceOn?1900:700)):(mode==='speed'?(voiceOn?1800:900):(voiceOn?2600:1600));
+  const wait=ok?(mode==='speed'?350:(voiceOn?1900:700)):(mode==='speed'?1800:5000);
   setTimeout(()=>{
     if(mode==='speed'&&timeLeft<=0)return;
     if(mode!=='speed'&&qi>=total)finish();else next();

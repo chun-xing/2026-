@@ -138,8 +138,15 @@ function answer(btn,v){
  G.onAnswer&&G.onAnswer(cur,ok);
  qi++;hud();
  if(isClass()&&mode!=='speed'){nextBtn();return;}
- const wait=ok?(mode==='speed'?450:900):(mode==='speed'?1500:2400);
- setTimeout(()=>{if(mode==='speed'&&timeLeft<=0)return;if(mode!=='speed'&&qi>=total)finish();else next();},wait);
+ const go=()=>{if(mode==='speed'&&timeLeft<=0)return;if(mode!=='speed'&&qi>=total)finish();else next();};
+ if(!ok&&mode!=='speed'){ // 答錯：多留時間看清楚（8 秒），也可以自己按下一題
+  const nb=document.createElement('button');nb.id='nextWrong';nb.className='btn';nb.style.marginTop='12px';
+  nb.textContent=qi>=total?'我看懂了，看結果 🏁':'我看懂了，下一題 ▶';
+  let tm;const once=()=>{clearTimeout(tm);nb.remove();go();};
+  nb.onclick=once;$('opts').after(nb);tm=setTimeout(once,8000);return;
+ }
+ const wait=ok?(mode==='speed'?450:900):1800;
+ setTimeout(go,wait);
 }
 function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<3;i++){const s=document.createElement('div');s.className='fx';s.textContent=['⭐','✨','🌟'][i];s.style.left=(r.left+r.width/2-14+(i-1)*30)+'px';s.style.top=r.top+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1000);}}
 function finish(){clearInterval(timer);show('result');let stars,text;
